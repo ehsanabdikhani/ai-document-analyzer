@@ -3,7 +3,13 @@ import zipfile
 import glob
 
 def extract_data(path:str) -> str:
-    pass
+    
+    if path.lower().endswith("txt"):
+        pass
+    elif path.lower().endswith("docx"):
+        pass
+    else:
+        pass
 
 def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
 
