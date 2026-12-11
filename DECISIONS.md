@@ -16,3 +16,9 @@ i tried docling for extracting pdf data it uses hugging face open source ocr mod
 12/11/2026 12:45 PM
 
 ---
+
+now i have to extract raw data from each file, i read each file and store its data as json and i use hash of the file to save json so i dont process same file again
+
+12/11/2026 1:39 PM
+
+---
