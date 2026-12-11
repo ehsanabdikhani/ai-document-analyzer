@@ -10,3 +10,9 @@ i tried pypdf for reading pdf data it woked well on most of files but it cant de
 12/11/2026 11:21 AM
 
 ---
+
+i tried docling for extracting pdf data it uses hugging face open source ocr models for pdf files it worked well but slow (at least in my machine), i use docling for extracting pdf data and other mentioned tools for other files
+
+12/11/2026 12:45 PM
+
+---
