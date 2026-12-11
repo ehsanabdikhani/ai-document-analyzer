@@ -2,7 +2,10 @@ import os
 import zipfile
 import glob
 
-def extract_all(zip_path , db_path , temp_path):
+def extract_data(path:str) -> str:
+    pass
+
+def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
 
     old_files = glob.glob(temp_path + "/*")
     for f in old_files:
@@ -10,3 +13,5 @@ def extract_all(zip_path , db_path , temp_path):
 
     with zipfile.ZipFile(zipfile) as z:
         z.extractall(temp_path)    
+
+    
