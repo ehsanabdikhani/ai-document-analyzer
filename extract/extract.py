@@ -4,6 +4,7 @@ import glob
 from docx import Document
 from docling.document_converter import DocumentConverter
 import hashlib
+import json
 
 converter = DocumentConverter()
 hash_set = set()
@@ -63,6 +64,22 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
         z.extractall(temp_path)    
 
     for f in glob.glob(temp_path + "/*"):
-        pass
+
+        hash = sha1_file(f)
+
+        if hash in hash_set:
+            print("file data already extracted.")
+            continue
+
+        else:
+            data = extract_data(f)
+            json_data = {
+                "file" : f,
+                "data" : data,
+                "processed" : False
+            }
+
+            with open(db_path + "/" + hash + ".json" , "w") as j:
+                json.dump(json_data , j)
 
     
