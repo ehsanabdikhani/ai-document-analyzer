@@ -12,6 +12,7 @@ def extract_from_txt(path:str) -> str:
     with open(path) as f:
         return f.read()
 
+
 def extract_from_docx(path:str) -> str:
 
     text = ""
@@ -22,19 +23,22 @@ def extract_from_docx(path:str) -> str:
     
     return text
 
+
 def extract_from_other_types(path:str) -> str:
 
     result = converter.convert(path)
     return result.document.export_to_markdown()
 
+
 def extract_data(path:str) -> str:
 
     if path.lower().endswith("txt"):
-        pass
+        return extract_from_txt(path)
     elif path.lower().endswith("docx"):
-        pass
+        return extract_from_docx(path)
     else:
-        pass
+        return extract_from_other_types(path)
+
 
 def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
 
