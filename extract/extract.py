@@ -48,13 +48,15 @@ def extract_data(path:str) -> str:
 def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
 
     if os.path.exists(temp_path):
-        old_files = glob.glob(temp_path + "/*")
-        for f in old_files:
+        for f in glob.glob(temp_path + "/*"):
             os.remove(f)
     else:
         os.makedirs(temp_path)
 
     with zipfile.ZipFile(zipfile) as z:
         z.extractall(temp_path)    
+
+    for f in glob.glob(temp_path + "/*"):
+        pass
 
     
