@@ -6,7 +6,7 @@ from docling.document_converter import DocumentConverter
 import hashlib
 
 converter = DocumentConverter()
-
+hash_set = set()
 
 def sha1_file(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
@@ -46,6 +46,12 @@ def extract_data(path:str) -> str:
 
 
 def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
+
+    if not os.path.exists(db_path):
+        os.makedirs(db_path)
+
+    for f in os.listdir(db_path):
+        hash_set.add(f.split(".")[0])
 
     if os.path.exists(temp_path):
         for f in glob.glob(temp_path + "/*"):
