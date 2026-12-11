@@ -51,7 +51,7 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
         os.makedirs(db_path)
 
     for f in os.listdir(db_path):
-        hash_set.add(f.split(".")[0])
+        hash_set.add(f.split(".")[0]) # adding current processed file hashes to set
 
     if os.path.exists(temp_path):
         for f in glob.glob(temp_path + "/*"):
