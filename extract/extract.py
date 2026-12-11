@@ -3,8 +3,13 @@ import zipfile
 import glob
 from docx import Document
 from docling.document_converter import DocumentConverter
+import hashlib
 
 converter = DocumentConverter()
+
+
+def sha1_file(path):
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
 def extract_from_txt(path:str) -> str:
