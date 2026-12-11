@@ -1,10 +1,21 @@
 import os
 import zipfile
 import glob
+from docx import Document
+
 
 def extract_from_txt(path:str) -> str:
     with open(path) as f:
         return f.read()
+
+def extract_from_docx(path:str) -> str:
+    text = ""
+    temp = Document(path)
+    
+    for para in temp.paragraphs:
+        text += (para.text + "\n")
+    
+    return text
 
 def extract_data(path:str) -> str:
 
