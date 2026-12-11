@@ -32,9 +32,13 @@ def extract_from_docx(path:str) -> str:
 
 def extract_from_other_types(path:str) -> str:
 
-    result = converter.convert(path)
-    return result.document.export_to_markdown()
-
+    try:
+        result = converter.convert(path)
+        return result.document.export_to_markdown()
+    
+    except Exception as e:
+        print(e)
+        return ""
 
 def extract_data(path:str) -> str:
 
@@ -79,8 +83,8 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
                 "processed" : False
             }
 
-            with open(db_path + "/" + hash + ".json" , "w") as j:
-                json.dump(json_data , j)
+            with open(db_path + "/" + hash + ".json" , "w", encoding="utf-8") as j:
+                json.dump(json_data , j,ensure_ascii=False)
 
 
 # extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db" , "temp")
