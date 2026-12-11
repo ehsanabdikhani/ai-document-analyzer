@@ -2,6 +2,10 @@ import os
 import zipfile
 import glob
 from docx import Document
+from docling.document_converter import DocumentConverter
+
+converter = DocumentConverter()
+
 
 def extract_from_txt(path:str) -> str:
 
@@ -19,7 +23,9 @@ def extract_from_docx(path:str) -> str:
     return text
 
 def extract_from_other_types(path:str) -> str:
-    pass
+
+    result = converter.convert(path)
+    return result.document.export_to_markdown()
 
 def extract_data(path:str) -> str:
 
