@@ -60,7 +60,7 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
     else:
         os.makedirs(temp_path)
 
-    with zipfile.ZipFile(zipfile) as z:
+    with zipfile.ZipFile(zip_path) as z:
         z.extractall(temp_path)    
 
     for f in glob.glob(temp_path + "/*"):
@@ -82,4 +82,5 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
             with open(db_path + "/" + hash + ".json" , "w") as j:
                 json.dump(json_data , j)
 
-    
+
+# extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db" , "temp")
