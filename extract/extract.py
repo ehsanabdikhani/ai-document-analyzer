@@ -2,8 +2,12 @@ import os
 import zipfile
 import glob
 
+def extract_from_txt(path:str) -> str:
+    with open(path) as f:
+        return f.read()
+
 def extract_data(path:str) -> str:
-    
+
     if path.lower().endswith("txt"):
         pass
     elif path.lower().endswith("docx"):
