@@ -37,6 +37,3 @@ def db_initialize(path):
             data TEXT 
         )
     ''')
-
-def return_all_names():
-    pass
