@@ -1,4 +1,6 @@
 import sqlite3
 
 def db_initialize(path):
-    pass
+
+    conn = sqlite3.connect(path)
+    cursor = conn.cursor()
