@@ -34,7 +34,7 @@ def db_initialize(path):
         CREATE TABLE IF NOT EXISTS event (
             name TEXT NOT NULL PRIMARY KEY,
             date TEXT,
-            relations TEXT, 
             data TEXT 
         )
     ''')
+
