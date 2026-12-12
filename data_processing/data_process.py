@@ -96,6 +96,25 @@ def names(db_path:str):
 
     return names
 
+def entity_info(db_path , name):
+
+    info = ""
+
+    with sqlite3.connect(db_path) as conn:
+    
+            cursor = conn.cursor()
+    
+            for table in ["person", "company" , "event"]:
+                if table == "event":
+                    cursor.execute(
+                        f"SELECT * FROM {table} WHERE companies LIKE ?",
+                        (f"%{name}%",))
+                else:
+                    cursor.execute(f"SELECT * FROM {table} WHERE name = ?" , (name,))
+                print(cursor.fetchall())
+    
+    return info
+
 # db_initialize("a.db")
 
 # with open("a.txt" , encoding="utf-8") as f:
@@ -103,3 +122,5 @@ def names(db_path:str):
 #     add_to_db(f.read(),"a.db")
 
 # print(names("a.db"))
+
+# entity_info("a.db" , "شرکت سرمایه گذاری ایرانیان")
