@@ -37,3 +37,6 @@ def db_initialize(path):
             data TEXT 
         )
     ''')
+
+def add_to_db(json:str):
+    pass
