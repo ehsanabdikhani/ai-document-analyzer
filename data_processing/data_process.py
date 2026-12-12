@@ -5,6 +5,9 @@ cursor = None
 
 def db_initialize(path):
 
+    global conn
+    global cursor
+
     conn = sqlite3.connect(path)
     cursor = conn.cursor()
 
