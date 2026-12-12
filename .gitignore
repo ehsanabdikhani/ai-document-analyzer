@@ -2,3 +2,4 @@ test.py
 test_data/
 .env
 a.txt
+a.db
