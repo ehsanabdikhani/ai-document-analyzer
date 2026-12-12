@@ -31,6 +31,7 @@ def db_initialize(db_path:str):
             CREATE TABLE IF NOT EXISTS event (
                 name TEXT NOT NULL PRIMARY KEY,
                 date TEXT,
+                companies TEXT,
                 data TEXT 
             )
         ''')
@@ -47,7 +48,7 @@ def add_to_db(json_j:str , db_path):
         for p in dic["persons"]:
 
             cursor.execute(
-            "INSERT OR REPLACE INTO persons (name, id, relations, data) VALUES (?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO person (name, id, relations, data) VALUES (?, ?, ?, ?)",
             (
                 p["name"],
                 p.get("id", ""),
@@ -58,7 +59,7 @@ def add_to_db(json_j:str , db_path):
 
         for c in dic["companies"]:
             cursor.execute(
-            "INSERT OR REPLACE INTO companies (name, id, relations, sabt, data) VALUES (?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO company (name, id, relations, sabt, data) VALUES (?, ?, ?, ?, ?)",
             (
                 c["name"],
                 c.get("id", ""),
@@ -70,7 +71,7 @@ def add_to_db(json_j:str , db_path):
 
         for e in dic["events"]:
             cursor.execute(
-            "INSERT OR REPLACE INTO events (name, date, companies, data) VALUES (?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO event (name, date, companies, data) VALUES (?, ?, ?, ?)",
             (
                 e["name"],
                 e.get("date", ""),
@@ -81,4 +82,8 @@ def add_to_db(json_j:str , db_path):
 
         conn.commit()
 
-db_initialize("a.db")
+# db_initialize("a.db")
+
+# with open("a.txt" , encoding="utf-8") as f:
+
+#     add_to_db(f.read(),"a.db")
