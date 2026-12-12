@@ -10,7 +10,7 @@
     {
       "name": "TEXT NOT NULL PRIMARY KEY",
       "id": "TEXT",
-      "relations": "TEXT",
+      "relations": "json",
       "data": "TEXT"
     }
   ],
@@ -18,7 +18,7 @@
     {
       "name": "TEXT NOT NULL PRIMARY KEY",
       "id": "TEXT",
-      "relations": "TEXT",
+      "relations": "json",
       "sabt": "TEXT",
       "data": "TEXT"
     }
@@ -43,7 +43,7 @@
 
 قواعد استخراج:
 1. هر شخص حقیقی را در persons و هر شخص حقوقی/شرکت/نهاد/بانک/صندوق/موسسه را در companies قرار بده.
-2. فیلد relations در persons و companies باید خودش یک رشته JSON معتبر باشد با کلیدهای انگلیسی زیر:
+2. فیلد relations در persons و companies باید خودش یک  JSON معتبر باشد با کلیدهای انگلیسی زیر:
    - "counterpart": نام شخص یا شرکت مقابل (دقیقاً مطابق لیست استاندارد در صورت وجود)
    - "description": شرح اتفاق با ذکر اعداد و ارقام دقیق (مبلغ، تعداد، درصد، مدت، تاریخ و...)
    - "date": تاریخ اتفاق (همان‌طور که در متن آمده)
