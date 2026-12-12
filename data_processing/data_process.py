@@ -1,9 +1,10 @@
 import sqlite3
+import json
 
 conn = None
 cursor = None
 
-def db_initialize(path):
+def db_initialize(path:str):
 
     global conn
     global cursor
