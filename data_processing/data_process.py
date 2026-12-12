@@ -82,8 +82,24 @@ def add_to_db(json_j:str , db_path):
 
         conn.commit()
 
+def names(db_path:str):
+
+    names = set()
+
+    with sqlite3.connect(db_path) as conn:
+
+        cursor = conn.cursor()
+
+        for table in ["person", "company" , "event"]:
+            cursor.execute(f"SELECT name FROM {table}")
+            names.update(row[0] for row in cursor.fetchall() if row[0])
+
+    return names
+
 # db_initialize("a.db")
 
 # with open("a.txt" , encoding="utf-8") as f:
 
 #     add_to_db(f.read(),"a.db")
+
+# print(names("a.db"))
