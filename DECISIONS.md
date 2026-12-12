@@ -22,3 +22,9 @@ now i have to extract raw data from each file, i read each file and store its da
 12/11/2026 1:39 PM
 
 ---
+
+raw data extraction part is almost complete now i need to create a structure that satisfies project requirements and can contain all of data in each document, In any document, the data can be categorized into two types: either an event occurs involving certain individuals or companies, or existing information is updated—for instance, an individual’s university degree or their national ID number.
+
+12/12/2026 12:21 PM
+
+---
