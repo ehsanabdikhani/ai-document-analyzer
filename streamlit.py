@@ -4,6 +4,8 @@ from main import *
 
 st.header("AI Document Analyzer")
 
+st.image("main.png")
+
 st.write("---")
 
 st.markdown("### welcome to AI Document Analyzer, upload your documents as zip and feel free to ask any questions about it\n")
@@ -31,7 +33,7 @@ question = st.text_input("Ask Your Question")
 
 if question:
     with st.spinner("ٌWaiting For Response...", show_time=True):
-        st.write(ask_question(question))
+        st.write(ask_question(question),)
         st.success("Done!")
 
 
