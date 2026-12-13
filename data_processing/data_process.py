@@ -90,7 +90,7 @@ def names(db_path:str):
 
         cursor = conn.cursor()
 
-        for table in ["person", "company" , "event"]:
+        for table in ["person", "company"]:
             cursor.execute(f"SELECT name FROM {table}")
             names.update(row[0] for row in cursor.fetchall() if row[0])
 
