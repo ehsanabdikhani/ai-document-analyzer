@@ -3,3 +3,4 @@ test_data/
 .env
 a.txt
 a.db
+streamlit.py

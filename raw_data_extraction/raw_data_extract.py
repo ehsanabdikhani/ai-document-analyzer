@@ -2,9 +2,14 @@ import os
 import zipfile
 import glob
 from docx import Document
-from docling.document_converter import DocumentConverter
 import hashlib
 import json
+
+from docling.document_converter import DocumentConverter, PdfFormatOption
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions
+
+
 
 converter = DocumentConverter()
 hash_set = set()
