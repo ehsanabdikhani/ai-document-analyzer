@@ -7,11 +7,15 @@ import json
 
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling.datamodel.base_models import InputFormat
-from docling.datamodel.pipeline_options import PdfPipelineOptions
+from docling.datamodel.pipeline_options import PdfPipelineOptions , TesseractCliOcrOptions , OcrMode
 
 pipeline_options = PdfPipelineOptions()
 pipeline_options.do_ocr = True            
-pipeline_options.do_table_structure = True 
+pipeline_options.ocr_options = TesseractCliOcrOptions(
+    lang=["fas", "eng"],
+    tesseract_cmd=r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+    force_full_page_ocr=True,
+)
 
 converter = DocumentConverter(format_options={
         InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)})
@@ -107,4 +111,4 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
                 json.dump(json_data , j,ensure_ascii=False)
 
 
-# extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db_raw" , "temp")
+extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db_raw" , "temp")
