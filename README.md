@@ -85,3 +85,9 @@ Start the application:
 ```
 streamlit run streamlit.py
 ```
+
+an example of asking question :
+
+![Alt text](sample_1.png)
+
+![Alt text](sample_2.png)
