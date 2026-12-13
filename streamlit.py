@@ -1,5 +1,6 @@
 import streamlit as st
 import time
+from main import *
 
 st.header("AI Document Analyzer")
 
