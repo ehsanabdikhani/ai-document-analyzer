@@ -75,10 +75,14 @@ Configure your API key
 
 Create a .env file:
 
+```
 API_KEY=your_api_key
 
+```
 🚀 Run
 
 Start the application:
 
+```
 streamlit run streamlit.py
+```
