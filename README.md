@@ -28,3 +28,28 @@ Stores information about individuals extracted from documents.
 | id      | Person identifier | 
 | relations | Relationships with other entities | 
 | date | Additional extracted information | 
+
+Company
+
+Stores information about identified companies.
+
+
+| Column        | Description          |
+| ------------- |:-------------:|
+| name      | Company name (Primary Key) |
+| id      | Company identifier | 
+| relations | Relationships with other entities | 
+| sabt | Company registration information | 
+| data | Additional company information | 
+
+Event
+
+Stores information about events identified in documents.
+
+
+| Column        | Description          |
+| ------------- |:-------------:|
+| name      | Event name (Primary Key) |
+| date      | event date | 
+| companies | Associated companies | 
+| data | Additional event information | 
