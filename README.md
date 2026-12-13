@@ -13,3 +13,18 @@ An AI-powered application for extracting and organizing information from documen
 AI Document Analyzer is a document processing tool that extracts useful information from different file formats using Python libraries, OCR, and AI embedding models.
 
 It identifies and organizes information about people, companies, and events, storing the extracted data in an SQLite database.
+
+🗃️ Database
+
+The project uses three main tables:
+
+Person
+
+Stores information about individuals extracted from documents.
+
+| Column        | Description          |
+| ------------- |:-------------:|
+| name      | Person's name (Primary Key) |
+| id      | Person identifier | 
+| relations | Relationships with other entities | 
+| date | Additional extracted information | 
