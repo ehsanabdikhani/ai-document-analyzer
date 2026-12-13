@@ -2,7 +2,7 @@ test.py
 test_data/
 .env
 a.txt
-a.db
+data.db
 streamlit.py
 db_raw/
 temp/
