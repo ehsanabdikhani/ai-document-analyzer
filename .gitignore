@@ -4,3 +4,5 @@ test_data/
 a.txt
 a.db
 streamlit.py
+db_raw/
+temp/

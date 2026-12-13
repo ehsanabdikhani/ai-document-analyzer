@@ -10,8 +10,7 @@ from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import PdfPipelineOptions
 
 pipeline_options = PdfPipelineOptions()
-pipeline_options.do_ocr = True          
-pipeline_options.do_picture_ocr = True  
+pipeline_options.do_ocr = True            
 pipeline_options.do_table_structure = True 
 
 converter = DocumentConverter(format_options={
@@ -108,4 +107,4 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
                 json.dump(json_data , j,ensure_ascii=False)
 
 
-# extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db" , "temp")
+# extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db_raw" , "temp")
