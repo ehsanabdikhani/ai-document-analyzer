@@ -61,7 +61,7 @@ def ask_question(question):
 
     question_prompt += "سوال: \n" + question
 
-    return ask_llm(question_prompt)
+    return ask_llm(question_prompt,10)
 
 
 
