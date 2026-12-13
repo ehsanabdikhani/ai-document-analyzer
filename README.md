@@ -77,7 +77,6 @@ Create a .env file:
 
 ```
 API_KEY=your_api_key
-
 ```
 🚀 Run
 
