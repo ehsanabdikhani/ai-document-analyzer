@@ -7,10 +7,9 @@ import json
 db_path = "data.db"
 raw_data_db_path = "db_raw"
 temp_path = "temp"
-zip_path = "docs.zip"
 
 
-def initialize_and_extract_raw_data():
+def initialize_and_extract_raw_data(zip_path):
 
     extract_all(zip_path , raw_data_db_path , temp_path)
     db_initialize(db_path)
