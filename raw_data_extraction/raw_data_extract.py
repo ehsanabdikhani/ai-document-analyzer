@@ -18,25 +18,37 @@ converter = DocumentConverter(format_options={
         InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)})
 hash_set = set()
 
-def sha1_file(path):
+
+def sha1_file(path:str) -> str:
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
+
 def extract_from_txt(path:str) -> str:
-
-    with open(path , encoding="utf-8") as f:
-        return f.read()
-
+    
+    try:
+        with open(path , encoding="utf-8") as f:
+            return f.read()
+    
+    except Exception as e:
+        print(f"failed to process {path} : {e}")
+        return ""
 
 def extract_from_docx(path:str) -> str:
 
-    text = ""
-    temp = Document(path)
+    try:
+        text = ""
+        temp = Document(path)
 
-    for para in temp.paragraphs:
-        text += (para.text + "\n")
+        for para in temp.paragraphs:
+            text += (para.text + "\n")
+        
+        return text
     
-    return text
+    except Exception as e:
+            print(f"failed to process {path} : {e}")
+            return ""
+    
 
 
 def extract_from_other_types(path:str) -> str:
@@ -46,7 +58,7 @@ def extract_from_other_types(path:str) -> str:
         return result.document.export_to_markdown()
     
     except Exception as e:
-        print(e)
+        print(f"failed to process {path} : {e}")
         return ""
 
 def extract_data(path:str) -> str:
