@@ -110,5 +110,3 @@ def extract_all(zip_path:str , db_path:str , temp_path:str) -> None:
             with open(db_path + "/" + hash + ".json" , "w", encoding="utf-8") as j:
                 json.dump(json_data , j,ensure_ascii=False)
 
-
-extract_all("C:/User_Files/ai-document-analyzer/docs.zip" , "db_raw" , "temp")
