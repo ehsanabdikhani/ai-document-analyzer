@@ -58,3 +58,12 @@ every document is talking about these data, some relations are created, personal
 12/12/2026 8:43 PM (commited one day later)
 
 ---
+
+now i have to implement api part, almost other parts are related to llm api:
+
+- extracting these relations and events from text
+- answering to user questions based on extracted data
+
+12/12/2026 9:34 PM (commited a day later)
+
+---
