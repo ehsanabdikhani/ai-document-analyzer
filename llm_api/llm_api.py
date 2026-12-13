@@ -7,7 +7,7 @@ load_dotenv()
 
 def ask_llm(prompt:str , tries_count) -> str:
 
-    while(tries_count > 0):
+    while tries_count > 0 :
 
         try:
             tries_count -= 1
@@ -20,4 +20,5 @@ def ask_llm(prompt:str , tries_count) -> str:
 
         except Exception as e:
             print(f"error occured while using api : {e}.")
-            print("trying again.")
+            if tries_count > 0:
+                print("trying again.")
