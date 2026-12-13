@@ -63,9 +63,9 @@ The relations, companies, and data fields can contain JSON-formatted information
 
 Install dependencies
 
-'''
+```
 pip install -r requirements.txt
-'''
+```
 
 Install Tesseract OCR
 
