@@ -3,4 +3,18 @@ import os
 from dotenv import load_dotenv
 import json
 
+load_dotenv()
 
+def ask_llm(prompt:str) -> str:
+
+    try:
+        with genai.client(api_key=os.getenv("API_KEY")) as g:
+
+            return g.models.generate_content(
+                model=   "gemini-3.6-flash",
+                contents= prompt
+            ).text
+
+    except Exception as e:
+        print(f"error occured while using api : {e}")
+        return ""
