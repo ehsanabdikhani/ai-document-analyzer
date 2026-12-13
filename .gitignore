@@ -3,6 +3,5 @@ test_data/
 .env
 a.txt
 data.db
-streamlit.py
 db_raw/
 temp/
