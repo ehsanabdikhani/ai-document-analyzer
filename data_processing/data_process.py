@@ -111,7 +111,7 @@ def entity_info(db_path , name):
                         (f"%{name}%",))
                 else:
                     cursor.execute(f"SELECT * FROM {table} WHERE name = ?" , (name,))
-                print(cursor.fetchall())
+                info += str(cursor.fetchall()) + "\n"
     
     return info
 
