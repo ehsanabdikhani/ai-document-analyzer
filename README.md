@@ -59,3 +59,26 @@ The relations, companies, and data fields can contain JSON-formatted information
    - counterpart : name of counterpart
    - description : description
    - date : date
+
+
+Install dependencies
+
+'''
+pip install -r requirements.txt
+'''
+
+Install Tesseract OCR
+
+Install Tesseract separately and make sure its required language data files (.traineddata) are available.
+
+Configure your API key
+
+Create a .env file:
+
+API_KEY=your_api_key
+
+🚀 Run
+
+Start the application:
+
+streamlit run streamlit.py
