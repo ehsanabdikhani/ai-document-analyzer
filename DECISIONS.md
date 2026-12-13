@@ -28,3 +28,33 @@ raw data extraction part is almost complete now i need to create a structure tha
 12/12/2026 12:21 PM
 
 ---
+
+structures are created
+
+person(
+        name TEXT NOT NULL PRIMARY KEY,
+        id TEXT,
+        relations TEXT, 
+        data TEXT 
+        )
+
+company(
+        name TEXT NOT NULL PRIMARY KEY,
+        id TEXT,
+        relations TEXT,
+        sabt TEXT, 
+        data TEXT 
+        )
+    
+event(
+        name TEXT NOT NULL PRIMARY KEY,
+        date TEXT,
+        companies TEXT,
+        data TEXT 
+        )
+
+every document is talking about these data, some relations are created, personal and company info updates, or an event is happened inside a company.
+
+12/12/2026 8:43 PM (commited one day later)
+
+---
