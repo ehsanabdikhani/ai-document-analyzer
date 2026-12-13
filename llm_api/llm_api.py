@@ -8,10 +8,10 @@ load_dotenv()
 def ask_llm(prompt:str) -> str:
 
     try:
-        with genai.client(api_key=os.getenv("API_KEY")) as g:
+        with genai.Client(api_key=os.getenv("API_KEY")) as g:
 
             return g.models.generate_content(
-                model=   "gemini-3.6-flash",
+                model=   "gemini-4-hydrogen",
                 contents= prompt
             ).text
 
