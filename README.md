@@ -53,3 +53,9 @@ Stores information about events identified in documents.
 | date      | event date | 
 | companies | Associated companies | 
 | data | Additional event information | 
+
+The relations, companies, and data fields can contain JSON-formatted information to support flexible data storage.
+
+   - counterpart : name of counterpart
+   - description : description
+   - date : date
