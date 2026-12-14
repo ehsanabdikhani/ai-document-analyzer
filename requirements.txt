@@ -1,0 +1,7 @@
+# AI Document Analyzer - Python dependencies
+
+streamlit
+docling
+python-docx
+google-genai
+python-dotenv

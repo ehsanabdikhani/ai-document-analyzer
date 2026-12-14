@@ -13,7 +13,7 @@ def ask_llm(prompt:str , tries_count) -> str:
             with genai.Client(api_key=os.getenv("API_KEY")) as g:
 
                 return g.models.generate_content(
-                    model=   "gemini-4-hydrogen",
+                    model=   "gemini-3.5-flash-lite",
                     contents= prompt
                 ).text
 
